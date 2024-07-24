@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aboukdid <aboukdid@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/12 13:39:12 by aboukdid          #+#    #+#             */
-/*   Updated: 2024/05/23 23:07:25 by mkimdil          ###   ########.fr       */
+/*   Updated: 2024/07/16 13:17:56 by aboukdid         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,13 @@ void	pwd(char **args, t_list *list, int outfile)
 		if (!pwdir)
 		{
 			printf("%s\n", tmp);
+			ex_st(1, 1);
 			return ;
 		}
 	}
 	write(outfile, pwdir, ft_strlen(pwdir));
 	write(outfile, "\n", 1);
+	ex_st(0, 1);
 }
 
 void	error_open(char *str)
